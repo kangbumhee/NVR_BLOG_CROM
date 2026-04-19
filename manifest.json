@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "네이버 블로그 자동 발행 - 스마트스토어",
+  "version": "1.1.0",
+  "description": "스마트스토어 상품을 AI로 블로그 글 생성 후 자동 발행",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "sidePanel",
+    "tabs",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://api.commerce.naver.com/*",
+    "https://openapi.naver.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://blog.naver.com/*",
+    "https://smartstore.naver.com/*",
+    "https://m.smartstore.naver.com/*",
+    "https://nid.naver.com/*",
+    "https://shopping.naver.com/*",
+    "https://m.search.naver.com/*",
+    "*://*.pstatic.net/*",
+    "https://m.entertain.naver.com/*",
+    "https://m.sports.naver.com/*",
+    "https://news.naver.com/*",
+    "https://section.blog.naver.com/*",
+    "https://news.nate.com/*",
+    "https://m.news.nate.com/*",
+    "https://media.naver.com/*",
+    "https://n.news.naver.com/*",
+    "https://s.search.naver.com/*",
+    "https://www.genspark.ai/*",
+    "https://blog.upphoto.naver.com/*",
+    "https://platform.editor.naver.com/*",
+    "https://app.catchtable.co.kr/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://blog.naver.com/*"],
+      "js": ["content-scripts/blog-editor.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
